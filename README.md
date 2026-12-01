@@ -14,7 +14,7 @@
 > provider — routing by complexity, answering duplicates instantly from a semantic
 > cache, and scrubbing PII before anything leaves your perimeter.
 
-![Dashboard](assets/banner.svg)
+![Dashboard](assets/banner.png)
 
 </div>
 
