@@ -1,6 +1,6 @@
 <div align="center">
-  
-  # LLM Gateway
+
+# LLM Gateway
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
@@ -14,7 +14,7 @@
 > provider — routing by complexity, answering duplicates instantly from a semantic
 > cache, and scrubbing PII before anything leaves your perimeter.
 
-![Dashboard](assets/dashboard02.png)
+![Dashboard](assets/banner.svg)
 
 </div>
 
@@ -34,11 +34,11 @@ the Redis cache, Prometheus, and Grafana.
 
 ## The Problem
 
-| Bottleneck | Without a gateway | With this gateway |
-| --- | --- | --- |
-| API cost | Every request pays full price for the most capable model | Prompts are classified by complexity and simple ones go to cheap models; duplicates are served from cache for free |
-| Latency | A repeated question still waits on a full LLM round trip | A cache hit (cosine similarity above 0.85) returns instantly, bypassing the LLM entirely |
-| Security | Raw user input — SSNs, emails, injection payloads — flows straight to a third-party API | PII is redacted and prompt injections are blocked before anything leaves the perimeter |
+| Bottleneck | Without a gateway                                                                       | With this gateway                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| API cost   | Every request pays full price for the most capable model                                | Prompts are classified by complexity and simple ones go to cheap models; duplicates are served from cache for free |
+| Latency    | A repeated question still waits on a full LLM round trip                                | A cache hit (cosine similarity above 0.85) returns instantly, bypassing the LLM entirely                           |
+| Security   | Raw user input — SSNs, emails, injection payloads — flows straight to a third-party API | PII is redacted and prompt injections are blocked before anything leaves the perimeter                             |
 
 The goal is not to hide the LLM behind magic — it is to make every call cheaper,
 faster, and safer by default, while keeping the interface identical to the
@@ -46,12 +46,12 @@ OpenAI API your application already speaks.
 
 ## Key Features
 
-| Feature | What it does |
-| --- | --- |
-| Dynamic model routing | Classifies prompt complexity and routes simple queries to cheap, fast models (`open-mistral-7b`), reserving expensive models (`mistral-large-latest`) for complex reasoning tasks |
-| Semantic caching | Uses Redis and vector embeddings to cache responses. If a similar prompt (cosine similarity above 0.85) arrives, the gateway returns the cached response instantly, bypassing the LLM entirely |
-| Security guardrails | Intercepts prompts to redact personally identifiable information using regex, and blocks adversarial prompt injection attacks before they reach external servers |
-| Observability | Tracks token usage, cost, cache hits, and latency per request in real time with Prometheus, visualized in a live Grafana dashboard |
+| Feature               | What it does                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dynamic model routing | Classifies prompt complexity and routes simple queries to cheap, fast models (`open-mistral-7b`), reserving expensive models (`mistral-large-latest`) for complex reasoning tasks              |
+| Semantic caching      | Uses Redis and vector embeddings to cache responses. If a similar prompt (cosine similarity above 0.85) arrives, the gateway returns the cached response instantly, bypassing the LLM entirely |
+| Security guardrails   | Intercepts prompts to redact personally identifiable information using regex, and blocks adversarial prompt injection attacks before they reach external servers                               |
+| Observability         | Tracks token usage, cost, cache hits, and latency per request in real time with Prometheus, visualized in a live Grafana dashboard                                                             |
 
 ## Quick Start
 
@@ -107,13 +107,13 @@ Total Money Saved   : $0.2460 (99.90% reduction)
 ========================================
 ```
 
-| Metric | Value |
-| --- | --- |
-| Cache hit rate | 94% (47 of 50 requests served without an LLM call) |
-| Average latency per request | 954.95 ms |
-| Cost without gateway (GPT-4o) | $0.2463 |
-| Cost with gateway (Mistral + cache) | $0.0002 |
-| Total saved | $0.2460 — a 99.90% reduction |
+| Metric                              | Value                                              |
+| ----------------------------------- | -------------------------------------------------- |
+| Cache hit rate                      | 94% (47 of 50 requests served without an LLM call) |
+| Average latency per request         | 954.95 ms                                          |
+| Cost without gateway (GPT-4o)       | $0.2463                                            |
+| Cost with gateway (Mistral + cache) | $0.0002                                            |
+| Total saved                         | $0.2460 — a 99.90% reduction                       |
 
 By routing to cheaper models and serving redundant traffic from the semantic
 cache, the gateway effectively eliminates standard API costs for duplicate
@@ -143,8 +143,8 @@ Every request to the gateway passes through six stages:
    rates, the prompt/response pair is stored in the cache for future lookups,
    and metrics are recorded. The JSON response returns to the client.
 
-The payoff of this ordering: security screening happens *before* anything is
-sent externally, and the cache check happens *before* any model is invoked —
+The payoff of this ordering: security screening happens _before_ anything is
+sent externally, and the cache check happens _before_ any model is invoked —
 so a cache hit costs you neither tokens nor latency.
 
 ## Architecture
@@ -175,12 +175,12 @@ instead of the provider — no client-side changes required.
 
 Four containers make up the running system:
 
-| Container | Service | Port |
-| --- | --- | --- |
-| `llm-gateway-app` | FastAPI gateway server | 8000 |
-| `llm-gateway-redis` | Redis semantic cache | 6379 |
+| Container                | Service                      | Port |
+| ------------------------ | ---------------------------- | ---- |
+| `llm-gateway-app`        | FastAPI gateway server       | 8000 |
+| `llm-gateway-redis`      | Redis semantic cache         | 6379 |
 | `llm-gateway-prometheus` | Metrics scraping and storage | 9090 |
-| `llm-gateway-grafana` | Live dashboards | 3000 |
+| `llm-gateway-grafana`    | Live dashboards              | 3000 |
 
 ## Observability
 
@@ -230,11 +230,11 @@ gateway_llm_tokens_total{model="ministral-8b-latest",token_type="prompt"} 10.0
 gateway_llm_latency_seconds_sum{model="ministral-8b-latest"} 1.23
 ```
 
-| Metric | Meaning |
-| --- | --- |
-| `gateway_cache_hits_total` | Responses served from the semantic cache |
+| Metric                                        | Meaning                                         |
+| --------------------------------------------- | ----------------------------------------------- |
+| `gateway_cache_hits_total`                    | Responses served from the semantic cache        |
 | `gateway_llm_tokens_total{model, token_type}` | Prompt and completion tokens consumed per model |
-| `gateway_llm_latency_seconds_sum{model}` | Cumulative LLM call latency per model |
+| `gateway_llm_latency_seconds_sum{model}`      | Cumulative LLM call latency per model           |
 
 Alongside these, the `gateway_` metric family tracks per-request cost and
 request totals.
@@ -253,14 +253,14 @@ dashboard needs to be created once:
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| API framework | FastAPI (Python 3.12) |
-| LLM routing | OpenAI-compatible client (Mistral AI) |
-| Caching layer | Redis, NumPy (cosine similarity vector math) |
-| Security | Custom regex PII redaction, prompt injection defense |
-| Observability | Prometheus, Grafana |
-| Containerization | Docker, Docker Compose |
+| Layer            | Technology                                           |
+| ---------------- | ---------------------------------------------------- |
+| API framework    | FastAPI (Python 3.12)                                |
+| LLM routing      | OpenAI-compatible client (Mistral AI)                |
+| Caching layer    | Redis, NumPy (cosine similarity vector math)         |
+| Security         | Custom regex PII redaction, prompt injection defense |
+| Observability    | Prometheus, Grafana                                  |
+| Containerization | Docker, Docker Compose                               |
 
 ## Project Structure
 
@@ -474,12 +474,12 @@ docker rmi llm-gateway-gateway
 
 ## Accessing the UIs
 
-| URL | What it is |
-| --- | --- |
-| `http://localhost:8000/docs` | FastAPI interactive documentation (Swagger UI) |
-| `http://localhost:8000/metrics` | Raw Prometheus metrics |
-| `http://localhost:9090` | Prometheus dashboard |
-| `http://localhost:3000` | Grafana dashboard (`admin` / `admin`) |
+| URL                             | What it is                                     |
+| ------------------------------- | ---------------------------------------------- |
+| `http://localhost:8000/docs`    | FastAPI interactive documentation (Swagger UI) |
+| `http://localhost:8000/metrics` | Raw Prometheus metrics                         |
+| `http://localhost:9090`         | Prometheus dashboard                           |
+| `http://localhost:3000`         | Grafana dashboard (`admin` / `admin`)          |
 
 ## Engineering Challenges and Solutions
 
@@ -533,8 +533,6 @@ This is a demonstration of gateway patterns, and it is honest about being one:
 Pull requests are welcome. If you extend the routing logic, cache layer, or
 guardrails, please include benchmark results from `python benchmark.py` before
 and after your change so reviewers can see the impact.
-
-
 
 <div align="center">
 
