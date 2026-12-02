@@ -10,9 +10,9 @@
 ![Grafana](https://img.shields.io/badge/Dashboard-Grafana-F46800?logo=grafana&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-> A production-grade API middleware that sits between your application and your LLM
+> API middleware that sits between application and LLM
 > provider — routing by complexity, answering duplicates instantly from a semantic
-> cache, and scrubbing PII before anything leaves your perimeter.
+> cache, and scrubbing PII before anything leaves perimeter.
 
 ![Dashboard](assets/banner.svg)
 
