@@ -1,6 +1,6 @@
 <div align="center">
 
-# LLM Gateway
+<img src="asset/logo.svg" alt="logo" width="270">
 
 > API middleware that sits between application and LLM
 > provider- routing by complexity, semantic cache, scrubbing PII
