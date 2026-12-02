@@ -5,7 +5,7 @@
 > API middleware that sits between application and LLM
 > provider- routing by complexity, semantic cache, scrubbing PII
 
-![Dashboard](assets/banner.svg)
+![Dashboard](assets/llm-gateway-banner.png)
 
 </div>
 
