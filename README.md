@@ -2,17 +2,8 @@
 
 # LLM Gateway
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![Mistral AI](https://img.shields.io/badge/LLM-Mistral_AI-FF7000?logo=mistralai&logoColor=white)
-![Redis](https://img.shields.io/badge/Cache-Redis-DC382D?logo=redis&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Metrics-Prometheus-E6522C?logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Dashboard-Grafana-F46800?logo=grafana&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-
 > API middleware that sits between application and LLM
-> provider- routing by complexity, answering duplicates instantly from a semantic
-> cache, and scrubbing PII before anything leaves perimeter.
+> provider- routing by complexity, semantic cache, scrubbing PII
 
 ![Dashboard](assets/banner.svg)
 
