@@ -11,7 +11,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
 > API middleware that sits between application and LLM
-> provider — routing by complexity, answering duplicates instantly from a semantic
+> provider- routing by complexity, answering duplicates instantly from a semantic
 > cache, and scrubbing PII before anything leaves perimeter.
 
 ![Dashboard](assets/banner.svg)
